@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>명사수! 안전 과녁을 쏴라 v10.5 (모바일 최적화·조이스틱·GitHub Pages)</title>
+<title>명사수! 안전 과녁을 쏴라 v10.6 (모바일 전체맵·조이스틱 여백·GitHub Pages)</title>
 <style>
   :root { --bg:#0b1120; --panel:#172033; --border:#facc15; --text:#f8fafc; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --amber:#f59e0b; }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
@@ -88,27 +88,35 @@
   .exp-badge { font-size:13.5px; font-weight:900; margin-bottom:2px; }
   .exp-text { font-size:12.5px; font-weight:700; color:#f1f5f9; line-height:1.3; }
 
-  .snow-controls { display:flex; align-items:center; justify-content:space-between; gap:10px;
-    background:#0f172a; border:2.5px solid #22d3ee; border-radius:9px; padding:6px 14px; }
-  .joy-wrap { position:relative; width:96px; height:96px; border-radius:50%; background:rgba(30,41,59,0.92);
-    border:3px solid #38bdf8; box-shadow:inset 0 0 12px rgba(0,0,0,0.6); touch-action:none; flex-shrink:0; }
+  #snowScreen { max-width:100%; max-height:100%; gap:3px; }
+  #snowScreen .canvas-wrap { flex:1; width:100%; height:100%; border-width:2.5px; }
+  #snowCanvas { width:100%; height:100%; object-fit:contain; display:block; }
+  .snow-status-bar { position:absolute; top:6px; left:50%; transform:translateX(-50%); z-index:9;
+    background:rgba(15,23,42,0.84); border:1.5px solid #22d3ee; border-radius:999px;
+    padding:3px 14px; font-size:12px; font-weight:900; color:#fde047; pointer-events:none; white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis; }
+  .snow-controls { position:absolute; left:0; right:0; bottom:10px; z-index:12; display:flex; align-items:flex-end; justify-content:space-between;
+    pointer-events:none; padding:0; }
+  .joy-wrap { position:relative; width:96px; height:96px; border-radius:50%; background:rgba(15,23,42,0.68);
+    border:3px solid rgba(56,189,248,0.88); box-shadow:inset 0 0 12px rgba(0,0,0,0.55); touch-action:none; flex-shrink:0;
+    pointer-events:auto; margin-left:max(56px, calc(env(safe-area-inset-left) + 48px)); }
   .joy-knob { position:absolute; left:50%; top:50%; width:42px; height:42px; margin-left:-21px; margin-top:-21px;
     border-radius:50%; background:radial-gradient(circle at 35% 35%, #7dd3fc, #0284c7); border:2.5px solid #090d16;
     box-shadow:0 3px 8px rgba(0,0,0,0.55); pointer-events:none; transition:transform 0.04s linear; }
-  .joy-dir { position:absolute; font-size:10px; font-weight:900; color:rgba(148,163,184,0.65); pointer-events:none; }
+  .joy-dir { position:absolute; font-size:10px; font-weight:900; color:rgba(186,230,253,0.75); pointer-events:none; }
   .joy-dir.u { top:3px; left:50%; transform:translateX(-50%); }
   .joy-dir.d { bottom:3px; left:50%; transform:translateX(-50%); }
   .joy-dir.l { left:5px; top:50%; transform:translateY(-50%); }
   .joy-dir.r { right:5px; top:50%; transform:translateY(-50%); }
-  .pad-btn.jump { width:86px; height:86px; border-radius:50%; border:3px solid #090d16; background:radial-gradient(circle at 35% 35%, #67e8f9, #0891b2);
-    color:#0f172a; font-size:16px; font-weight:900; cursor:pointer; box-shadow:0 4px 0 #090d16; touch-action:none; flex-shrink:0; }
+  .pad-btn.jump { width:84px; height:84px; border-radius:50%; border:3px solid #090d16; background:radial-gradient(circle at 35% 35%, rgba(103,232,249,0.9), rgba(8,145,178,0.88));
+    color:#0f172a; font-size:16px; font-weight:900; cursor:pointer; box-shadow:0 4px 0 #090d16; touch-action:none; flex-shrink:0;
+    pointer-events:auto; margin-right:max(36px, calc(env(safe-area-inset-right) + 28px)); }
   .pad-btn.jump:active { transform:translateY(3px); box-shadow:0 1px 0 #090d16; filter:brightness(1.1); }
-  .snow-status { font-size:12px; font-weight:900; color:#fde047; text-align:center; flex:1; padding:0 6px; }
   @media (max-height:520px) {
-    .snow-controls { padding:3px 12px; }
-    .joy-wrap { width:76px; height:76px; }
+    .snow-status-bar { top:4px; font-size:10.5px; padding:2px 10px; }
+    .snow-controls { bottom:6px; }
+    .joy-wrap { width:78px; height:78px; margin-left:max(50px, calc(env(safe-area-inset-left) + 42px)); }
     .joy-knob { width:34px; height:34px; margin-left:-17px; margin-top:-17px; }
-    .pad-btn.jump { width:70px; height:70px; font-size:14px; }
+    .pad-btn.jump { width:70px; height:70px; font-size:14px; margin-right:max(28px, calc(env(safe-area-inset-right) + 22px)); }
   }
 
   #speedScreen { padding:10px; gap:7px; overflow-y:auto; }
@@ -150,7 +158,7 @@
   <section id="lobbyScreen" class="screen active retro-box">
     <div class="lobby-header">
       <div>
-        <div class="lobby-title">명사수! 안전 과녁을 쏴라 <span style="font-size:11px;color:#22d3ee;">v10.5 모바일 최적화</span></div>
+        <div class="lobby-title">명사수! 안전 과녁을 쏴라 <span style="font-size:11px;color:#22d3ee;">v10.6 모바일 전체맵</span></div>
         <div class="lobby-sub">8던전(160) · 주관식(71) · 챌린지(15초·4지) · 보호구배달(3R) · 전직원 실시간 랭킹</div>
       </div>
       <div class="wm-text">서진엔지니어링 안전팀</div>
@@ -250,20 +258,19 @@
         <button class="btn btn-gray" id="fullScreenSnowBtn" style="padding:3px 8px;font-size:11px;">⛶ 전체화면</button>
       </div>
     </div>
-    <div class="q-banner" id="snowBanner">3층 발판에서 몬스터를 피해 보호구 아이템을 줍고, 미착용 동료에게 전달하세요!</div>
     <div class="canvas-wrap">
       <canvas id="snowCanvas" width="960" height="440"></canvas>
-    </div>
-    <div class="snow-controls">
-      <div class="joy-wrap" id="snowJoy">
-        <span class="joy-dir u">▲</span>
-        <span class="joy-dir d">▼</span>
-        <span class="joy-dir l">◀</span>
-        <span class="joy-dir r">▶</span>
-        <div class="joy-knob" id="snowJoyKnob"></div>
+      <div class="snow-status-bar" id="snowCarryStatus">보유 보호구: 없음</div>
+      <div class="snow-controls">
+        <div class="joy-wrap" id="snowJoy">
+          <span class="joy-dir u">▲</span>
+          <span class="joy-dir d">▼</span>
+          <span class="joy-dir l">◀</span>
+          <span class="joy-dir r">▶</span>
+          <div class="joy-knob" id="snowJoyKnob"></div>
+        </div>
+        <button class="pad-btn jump" id="padJump">점프</button>
       </div>
-      <div class="snow-status" id="snowCarryStatus">보유 보호구: 없음</div>
-      <button class="pad-btn jump" id="padJump">점프</button>
     </div>
   </section>
 
@@ -1218,8 +1225,8 @@ function drawFlyingArrow(skin,dt){
 
 // ===== 2. 스노우 브라더스 보호구 배달 (3라운드) =====
 const snowCanvas = document.getElementById('snowCanvas'), sCtx = snowCanvas.getContext('2d');
-const SNOW_FLOORS = [{ y:136, x1:80, x2:880 }, { y:256, x1:60, x2:900 }, { y:380, x1:30, x2:930 }];
-const SNOW_LADDERS = [{ x:250, yTop:136, yBot:256 }, { x:710, yTop:136, yBot:256 }, { x:180, yTop:256, yBot:380 }, { x:780, yTop:256, yBot:380 }];
+const SNOW_FLOORS = [{ y:120, x1:80, x2:880 }, { y:232, x1:60, x2:900 }, { y:344, x1:30, x2:930 }];
+const SNOW_LADDERS = [{ x:250, yTop:120, yBot:232 }, { x:710, yTop:120, yBot:232 }, { x:180, yTop:232, yBot:344 }, { x:780, yTop:232, yBot:344 }];
 const PPE_DELIVERY_ITEMS = [
   { id:'helmet',   name:'턱끈 안전모', color:'#facc15', accent:'#fef08a' },
   { id:'harness',  name:'안전대',      color:'#4ade80', accent:'#bbf7d0' },
@@ -1229,7 +1236,7 @@ const PPE_DELIVERY_ITEMS = [
 const snow = {
   active:false, round:1, maxRounds:3, timer:90, timerId:null, delivered:0, combo:0, hearts:3,
   msg:'1라운드: 보호구를 줍고 미착용 동료에게 전달하세요!', roundBannerTimer:0,
-  player:{ x:480, y:380, vx:0, vy:0, dir:1, onGround:true, climbing:false, carry:null, invuln:0 },
+  player:{ x:480, y:344, vx:0, vy:0, dir:1, onGround:true, climbing:false, carry:null, invuln:0 },
   keys:{ left:false, right:false, up:false, down:false },
   pickups:[], workers:[], enemies:[], particles:[]
 };
@@ -1241,13 +1248,13 @@ function spawnSnowParticles(x,y,color,count=14){
 }
 function setupSnowRound(roundNum){
   snow.round=roundNum; snow.roundBannerTimer=1.6;
-  snow.player.x=480; snow.player.y=380; snow.player.vx=0; snow.player.vy=0;
+  snow.player.x=480; snow.player.y=344; snow.player.vx=0; snow.player.vy=0;
   snow.player.onGround=true; snow.player.climbing=false; snow.player.carry=null; snow.player.invuln=1.2;
   const itemOrder = shuffle(PPE_DELIVERY_ITEMS).slice(0,3);
   snow.workers = [
-    { id:0, x:140, y:136, need:itemOrder[0], label:'고소 동료', state:'waiting', transformT:0 },
-    { id:1, x:480, y:136, need:itemOrder[1], label:'절단 동료', state:'waiting', transformT:0 },
-    { id:2, x:820, y:256, need:itemOrder[2], label:'배관 동료', state:'waiting', transformT:0 }
+    { id:0, x:140, y:120, need:itemOrder[0], label:'고소 동료', state:'waiting', transformT:0 },
+    { id:1, x:480, y:120, need:itemOrder[1], label:'절단 동료', state:'waiting', transformT:0 },
+    { id:2, x:820, y:232, need:itemOrder[2], label:'배관 동료', state:'waiting', transformT:0 }
   ];
   snow.pickups = itemOrder.map((it, idx)=>{
     const fl = SNOW_FLOORS[(idx+1)%SNOW_FLOORS.length];
@@ -1364,7 +1371,7 @@ function stepSnow(dt){
   if(!p.climbing){
     p.vy+=700*dt; const prevY=p.y; p.y+=p.vy*dt; p.onGround=false;
     for(const fl of SNOW_FLOORS){ if(p.x>=fl.x1&&p.x<=fl.x2&&prevY<=fl.y+8&&p.y>=fl.y&&p.vy>=0){p.y=fl.y;p.vy=0;p.onGround=true;break;} }
-    if(p.y>380){p.y=380;p.vy=0;p.onGround=true;}
+    if(p.y>344){p.y=344;p.vy=0;p.onGround=true;}
   }
   if(!p.carry){
     for(const it of snow.pickups){ if(it.active&&Math.hypot(p.x-it.x,(p.y-20)-it.y)<42){p.carry=it;it.active=false;sfx.draw();snow.msg=`[${it.name}] 획득!`;updateSnowHud();break;} }
