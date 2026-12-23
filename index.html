@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>명사수! 안전 과녁을 쏴라 v10.7 (PIN입장·챌린지개선·사다리전용·회사로고)</title>
+<title>명사수! 안전 과녁을 쏴라 v10.8 (모바일가로스크롤·PIN입장·회사로고)</title>
 <style>
   :root { --bg:#0b1120; --panel:#172033; --border:#facc15; --text:#f8fafc; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --amber:#f59e0b; }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; user-select:none; }
@@ -53,6 +53,18 @@
   .lobby-grid { display:grid; grid-template-columns:285px 1fr; gap:7px; flex:1; min-height:0; }
   @media (max-width:720px) { .lobby-grid { grid-template-columns:230px 1fr; } }
   .panel-card { background:#0f172a; border:2.5px solid #334155; border-radius:9px; padding:7px; display:flex; flex-direction:column; gap:5px; min-height:0; }
+  .lobby-grid > .panel-card:first-child { overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; padding-bottom:16px; scrollbar-width:thin; scrollbar-color:#38bdf8 #0f172a; }
+  .lobby-grid > .panel-card:first-child > * { flex-shrink:0; }
+  .lobby-grid > .panel-card:first-child::-webkit-scrollbar, .d-grid::-webkit-scrollbar { width:5px; }
+  .lobby-grid > .panel-card:first-child::-webkit-scrollbar-thumb, .d-grid::-webkit-scrollbar-thumb { background:#38bdf8; border-radius:999px; }
+  @media (max-height:520px) {
+    #lobbyScreen { padding:4px; gap:4px; }
+    .lobby-header { padding:3px 8px; gap:4px; }
+    .lobby-title { font-size:13.5px; }
+    .lobby-sub { font-size:9.5px; }
+    .lobby-grid { gap:5px; }
+    .lobby-grid > .panel-card:first-child { padding-bottom:28px; }
+  }
   .panel-card h2 { font-size:12px; font-weight:900; color:#38bdf8; display:flex; align-items:center; justify-content:space-between; }
   .left-top { display:grid; grid-template-columns:1fr 88px; gap:6px; align-items:center; }
   #bowPreviewCanvas { width:100%; height:72px; background:#1e293b; border:2px solid #475569; border-radius:8px; image-rendering:pixelated; display:block; }
@@ -65,7 +77,7 @@
   .sync-dot.err { color:#f87171; }
   .special-box { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
   .special-box .btn { padding:5px 6px; font-size:11px; line-height:1.2; }
-  .d-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; overflow-y:auto; flex:1; align-content:start; }
+  .d-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; flex:1; align-content:start; padding-bottom:20px; scrollbar-width:thin; scrollbar-color:#38bdf8 #0f172a; }
   @media (max-width:960px) { .d-grid { grid-template-columns:repeat(2,1fr); } }
   .d-card { background:#1e293b; border:2px solid #475569; border-radius:8px; padding:6px 7px; display:flex; flex-direction:column; gap:4px; }
   .d-card.cleared { border-color:#22c55e; }
@@ -173,7 +185,7 @@
   <section id="lobbyScreen" class="screen active retro-box">
     <div class="lobby-header">
       <div>
-        <div class="lobby-title">명사수! 안전 과녁을 쏴라 <span style="font-size:11px;color:#22d3ee;">v10.7 최종본</span></div>
+        <div class="lobby-title">명사수! 안전 과녁을 쏴라 <span style="font-size:11px;color:#22d3ee;">v10.8 최종본</span></div>
         <div class="lobby-sub">8던전(160) · 주관식(71) · 챌린지(15초·4지) · 보호구배달(3R) · 전직원 실시간 랭킹</div>
       </div>
       <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
